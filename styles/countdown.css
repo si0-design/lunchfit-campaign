@@ -1,0 +1,70 @@
+/* 마감 카운트다운 */
+.countdown {
+  margin: 0 var(--gap);
+  padding: clamp(28px, 3.4vw, 48px) var(--in);
+  border-radius: 28px;
+  background: linear-gradient(110deg, #dcc3ea, #f6c9d0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.countdown h2 {
+  font-size: clamp(25px, 2.6vw, 36px);
+}
+
+.countdown p {
+  margin-top: 6px;
+}
+
+.clock {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+
+.unit {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* 숫자마다 폭을 고정해 초가 바뀌어도 흔들리지 않게 합니다. */
+.digits {
+  display: flex;
+  font: 400 clamp(44px, 6vw, 84px) / 1.1 var(--wide);
+}
+
+.digits span {
+  width: 0.62em;
+  text-align: center;
+}
+
+.name {
+  font-size: 17px;
+}
+
+@media (max-width: 820px) {
+  .countdown {
+    border-radius: 22px;
+  }
+
+  .clock {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .unit {
+    gap: 3px;
+  }
+
+  .digits {
+    font-size: clamp(30px, 10.4vw, 64px);
+  }
+
+  .name {
+    font-size: 15px;
+  }
+}

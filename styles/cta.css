@@ -1,0 +1,32 @@
+/* 메인 페이지 하단 신청 안내 */
+.cta {
+  padding: 0 var(--gap) var(--gap);
+}
+
+.panel {
+  background: var(--white);
+  border-radius: 28px;
+  padding: clamp(48px, 7vw, 104px) var(--in);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px 72px;
+}
+
+.panel h2 {
+  font-size: clamp(30px, 4.2vw, 58px);
+}
+
+.panel p {
+  color: var(--soft);
+  margin-top: 16px;
+  max-width: 32em;
+}
+
+@media (max-width: 820px) {
+  .panel .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

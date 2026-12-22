@@ -1,0 +1,147 @@
+/* 예시 책장 */
+.shelf {
+  padding: 0 var(--edge) clamp(88px, 11vw, 152px);
+}
+
+.shelf > p {
+  max-width: 34em;
+  color: var(--soft);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 36px;
+}
+
+.filters button {
+  min-height: 46px;
+  padding: 9px 20px;
+  border: 1px solid var(--soft);
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--sans);
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #fff;
+  font-weight: 600;
+}
+
+.filters output {
+  margin-left: 6px;
+  color: var(--soft);
+}
+
+.books {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 340px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink);
+}
+
+.book {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 4px 4px 0 0;
+  background: #e6d9e4;
+  color: #68576c;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+  transform: translateY(26px);
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.book span {
+  writing-mode: vertical-rl;
+  font: 400 15px/1 var(--sans);
+  white-space: nowrap;
+}
+
+.book.on {
+  background: var(--c);
+  color: #1f1724;
+  transform: none;
+}
+
+.book.on span {
+  font-weight: 600;
+}
+
+.picks {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-top: 22px;
+  min-height: 58px;
+}
+
+.picks li {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.picks b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.example {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 18px;
+}
+
+@media (max-width: 820px) {
+  .books {
+    height: 240px;
+    gap: 3px;
+  }
+  .book:nth-child(n + 14) {
+    display: none;
+  }
+  .book {
+    padding-top: 12px;
+  }
+  .book span {
+    font-size: 13px;
+    letter-spacing: -0.04em;
+  }
+  .filters output {
+    width: 100%;
+    margin: 0;
+  }
+  .picks {
+    display: grid;
+    gap: 8px;
+    min-height: 0;
+  }
+  .picks li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transition: none;
+  }
+}

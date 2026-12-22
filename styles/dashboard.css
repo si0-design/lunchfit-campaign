@@ -1,0 +1,271 @@
+/* /dashboard */
+.board {
+  max-width: 1240px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 26px clamp(20px, 4vw, 48px) 80px;
+}
+
+.board h1 {
+  font-size: clamp(34px, 5vw, 56px);
+}
+
+.board h2 {
+  font: 600 20px/1.5 var(--sans);
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.board-top a {
+  font: 400 24px/1.2 var(--wide);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.board-top .btn {
+  padding: 10px 22px;
+  font-size: 16px;
+}
+
+.board-time,
+.chart p,
+.board-empty p,
+.board-message p {
+  color: var(--soft);
+}
+
+.figures {
+  margin: 36px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.6fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.figures div {
+  padding: 20px 24px 24px;
+}
+
+.figures div:first-child {
+  padding-left: 0;
+}
+
+.figures div + div {
+  border-left: 1px solid var(--line);
+}
+
+.figures dt {
+  color: var(--soft);
+}
+
+.figures dd {
+  margin: 8px 0 0;
+  font: 400 44px/1.25 var(--sans);
+}
+
+.figures .words {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chart,
+.list,
+.board-empty {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.chart.wide {
+  grid-column: 1 / -1;
+}
+
+.chart p {
+  font-size: 15px;
+}
+
+.bars {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  font-size: 16px;
+}
+
+.bar-value {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: #f0e7ef;
+}
+
+.bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: #7d5a96;
+}
+
+.days {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: flex;
+  gap: 2px;
+}
+
+.days li {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 206px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.day-value {
+  font-size: 15px;
+}
+
+.day-bar {
+  width: min(40px, 70%);
+  border-radius: 4px 4px 0 0;
+  background: #7d5a96;
+}
+
+.days time {
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.list {
+  margin-top: 20px;
+}
+
+.scroll {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.list th,
+.list td {
+  padding: 12px 20px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.list th {
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.list .wide {
+  white-space: normal;
+  min-width: 240px;
+}
+
+.board-empty {
+  margin-top: 36px;
+}
+
+.board-message {
+  max-width: 480px;
+  padding-top: 16vh;
+}
+
+.board-message h1 {
+  font-size: clamp(30px, 4.4vw, 42px);
+}
+
+.board-message p {
+  margin-top: 12px;
+}
+
+.board-message label {
+  display: block;
+  margin: 32px 0 6px;
+  font-weight: 600;
+}
+
+.board-message input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #857589;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 18px/1.5 var(--sans);
+}
+
+.board-message .board-error {
+  color: var(--error);
+}
+
+.board-message .btn {
+  margin-top: 20px;
+}
+
+@media (max-width: 820px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .figures div:nth-child(n) {
+    padding: 16px 12px 18px 0;
+    border-left: 0;
+  }
+
+  .figures div:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart,
+  .list,
+  .board-empty {
+    padding: 22px 20px;
+  }
+}

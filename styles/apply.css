@@ -1,0 +1,268 @@
+/* /apply 와 /result */
+.apply {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  --side: clamp(20px, 5vw, 48px);
+  padding: 0 var(--side);
+}
+
+.apply-top {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 26px 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  color: var(--soft);
+}
+
+.apply-brand {
+  font: 400 24px/1.2 var(--wide);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-decoration: none;
+  justify-self: start;
+}
+
+.progress {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 99px;
+  background: #dfd0de;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--plum);
+  transition: width 0.35s ease;
+}
+
+.step {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  animation: step-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.step-body {
+  flex: 1;
+  padding: clamp(40px, 9vh, 96px) 0 32px;
+}
+
+.step h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  text-wrap: balance;
+}
+
+.step h1:focus {
+  outline: 0;
+}
+
+.hint {
+  color: var(--soft);
+  margin-top: 12px;
+}
+
+.step input {
+  width: 100%;
+  margin-top: 36px;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid #857589;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 clamp(20px, 3vw, 24px) / 1.5 var(--sans);
+}
+
+.step input::placeholder {
+  color: #7d6d81;
+}
+
+.step input:focus {
+  outline: 0;
+  border-bottom-color: var(--plum);
+  box-shadow: 0 2px 0 var(--plum);
+}
+
+.step input[aria-invalid="true"] {
+  border-bottom-color: var(--error);
+}
+
+.step label {
+  display: block;
+  margin-top: 32px;
+  font-weight: 600;
+}
+
+.step label + input {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 4px 12px;
+  margin-top: 40px;
+}
+
+.step .consent input {
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: var(--plum);
+}
+
+.step .consent input:focus-visible {
+  outline: 3px solid var(--plum);
+  box-shadow: none;
+}
+
+.step .consent label {
+  margin: 0;
+}
+
+.consent small {
+  grid-column: 2;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.options button {
+  min-height: 60px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 18px/1.5 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.options button:hover {
+  border-color: var(--plum);
+}
+
+.options button[aria-pressed="true"] {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #fff;
+  font-weight: 600;
+}
+
+.options.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chips button {
+  min-height: 50px;
+  padding: 10px 22px;
+  border-radius: 99px;
+}
+
+.err {
+  color: var(--error);
+  margin-top: 14px;
+}
+
+.err:empty {
+  display: none;
+}
+
+.step-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(var(--side) * -1);
+  padding: 28px var(--side) max(24px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 28%);
+}
+
+.step-actions .btn {
+  flex: 1;
+  padding: 17px 20px;
+  text-align: center;
+}
+
+.step-actions .back {
+  flex: 0 1 auto;
+  min-width: 112px;
+  background: #e2d3e1;
+  color: var(--ink);
+}
+
+.step-actions .back:hover {
+  background: #d8c5d7;
+}
+
+.answers {
+  margin-top: 36px;
+  border-top: 1px solid var(--ink);
+}
+
+.answers div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.answers dt {
+  color: var(--soft);
+}
+
+.answers dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 24px;
+  color: var(--soft);
+}
+
+@media (max-width: 520px) {
+  .answers div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+
+  .progress span {
+    transition: none;
+  }
+}
